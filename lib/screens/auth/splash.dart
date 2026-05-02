@@ -1,3 +1,4 @@
+import 'package:evently_app/screens/auth/login.dart';
 import 'package:flutter/material.dart';
 
 import '../../common/gen/assets.gen.dart';
@@ -16,7 +17,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    Future.delayed(Duration(seconds: 10)).then((value){
+    Future.delayed(Duration(seconds: 1)).then((value) {
       setState(() {
         animate = true;
       });
@@ -31,15 +32,17 @@ class _SplashScreenState extends State<SplashScreen> {
           child: Column(
             children: [
               Spacer(),
-              AnimatedContainer(duration:Duration(seconds: 3),
-              curve:Curves.fastOutSlowIn ,
-              width: animate?300:0,
-              onEnd: (){
-                print("END");
-              },
-              child:Image.asset(Assets.images.appLogo.path),
-
-
+              AnimatedContainer(
+                duration: Duration(seconds: 5),
+                curve: Curves.fastOutSlowIn,
+                width: animate ? 300 : 0,
+                onEnd: () {
+                  Navigator.pushReplacementNamed(
+                    context,
+                    LoginScreen.routeName,
+                  );
+                },
+                child: Image.asset(Assets.images.appLogo.path),
               ),
               Spacer(),
               Image.asset(Assets.images.routeLogo.path),
