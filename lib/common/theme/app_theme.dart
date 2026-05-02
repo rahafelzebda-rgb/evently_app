@@ -40,18 +40,17 @@ class AppTheme {
     colorSchemeSeed: Appcolors.mainDarkMode,
     scaffoldBackgroundColor: Appcolors.darkbg,
     appBarTheme: AppBarTheme(
-      backgroundColor: Appcolors.darkbg,
-      elevation: 0,
       centerTitle: true,
       titleTextStyle: AppTextStyles.style18w500Black.copyWith(
         color: Appcolors.mainTextDarkMode,
       ),
+      backgroundColor: Appcolors.darkbg,
+      elevation: 0,
     ),
     actionIconTheme: ActionIconThemeData(
       backButtonIconBuilder: (BuildContext context) => Container(
         width: 32,
         height: 32,
-        color: Appcolors.inputs,
         decoration: BoxDecoration(
           color: Appcolors.inputs,
           borderRadius: BorderRadius.circular(16),
@@ -63,7 +62,7 @@ class AppTheme {
         ),
       ),
     ),
-    textTheme: _generateTextTheme(Appcolors.mainDarkMode),
+    textTheme: _generateTextTheme(Appcolors.mainTextDarkMode),
     buttonTheme: ButtonThemeData(
       colorScheme: ColorScheme.fromSeed(seedColor: Appcolors.mainDarkMode),
     ),
